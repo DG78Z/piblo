@@ -1,24 +1,76 @@
 @font-face {
-    font-family: 'Inter';
+    font-family: 'Sofia Sans';
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 400;
     font-display: swap;
-    src: url('../assets/fonts/Inter-Variable.ttf') format('truetype');
+    src: url('../assets/fonts/SofiaSans-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Sofia Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../assets/fonts/SofiaSans-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Sofia Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../assets/fonts/SofiaSans-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Sofia Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/SofiaSans-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Sofia Sans';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('../assets/fonts/SofiaSans-ExtraBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Sofia Sans';
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url('../assets/fonts/SofiaSans-Black.ttf') format('truetype');
 }
 
 :root {
-    --bg: #0a0a0f;
-    --bg-card: #12121a;
-    --bg-card-hover: #1a1a26;
-    --bg-surface: #16161f;
-    --bg-input: #1e1e2a;
-    --border: #2a2a3a;
-    --text: #e8e8ef;
-    --text-dim: #6b6b80;
+    --bg: #0a130d;
+    --bg-card: #1b2f23;
+    --bg-card-hover: #32503d;
+    --bg-surface: #14211a;
+    --bg-input: #14211a;
+    --border: #48705a;
+    --border-dark: #2c4a3a;
+    --text: #f5f5e1;
+    --text-dim: #9db5a5;
+    --panel-top: #32503d;
+    --panel-bottom: #1b2f23;
+    --header: rgba(10, 20, 14, 0.55);
     --accent: #f7c948;
     --accent-hover: #ffd866;
-    --green: #00e676;
-    --red: #ff4757;
+    --green: #94da25;
+    --green-dark: #428215;
+    --gold-start: #f7c948;
+    --gold-end: #b68042;
+    --red: #9b2b22;
+    --red-dark: #5e0f09;
+    --red-hover-start: #e13e31;
+    --red-hover-end: #88160d;
+    --brown-start: #c48a3a;
+    --brown-end: #7a4220;
     --white: #b0c3d9;
     --lightblue: #5e98d9;
     --blue: #4b69ff;
@@ -31,10 +83,51 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Sofia Sans', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
+}
+
+button, input, select, textarea {
+    font-family: 'Sofia Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+button {
+    transition: filter 0.2s, transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+button:not(:disabled):hover {
+    filter: brightness(1.1);
+}
+
+button:not(:disabled):active {
+    transform: translateY(2px);
+    filter: brightness(0.85);
+}
+
+button:disabled {
+    opacity: 0.5;
+    filter: grayscale(0.5);
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

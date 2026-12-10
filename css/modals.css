@@ -17,9 +17,9 @@
 
 .modal-content {
     position: relative;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
     padding: 35px;
     max-width: 400px;
     width: 100%;
@@ -262,8 +262,8 @@
 
 /* Skin select modal */
 .skin-select-modal {
-    max-width: 600px;
-    max-height: 80vh;
+    max-width: 416px;
+    max-height: 280px;
     display: flex;
     flex-direction: column;
 }
@@ -331,7 +331,7 @@
     flex: 1;
     overflow-y: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(3, minmax(116px, 1fr));
     gap: 10px;
     max-height: 400px;
     padding-right: 5px;
@@ -347,9 +347,10 @@
 }
 
 .skin-option {
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    min-height: 118px;
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
     padding: 12px;
     text-align: center;
     cursor: pointer;
@@ -373,8 +374,8 @@
 }
 
 .skin-option.selected {
-    border-color: var(--accent);
-    background: rgba(247,201,72,0.1);
+    border: 1.5px solid var(--green);
+    background: rgba(148,218,37,0.08);
 }
 
 .skin-option:disabled {

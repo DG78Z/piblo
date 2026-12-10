@@ -1,6 +1,9 @@
 .header {
-    background: var(--bg-card);
-    border-bottom: 1px solid var(--border);
+    height: 64px;
+    background-color: var(--header);
+    background-image: url('../assets/design/svg/patterns/pattern-tile-112x64.svg');
+    background-repeat: repeat-x;
+    border-bottom: 1px solid var(--border-dark);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -63,7 +66,22 @@
     font-size: 14px;
 }
 
-.balance-icon { font-size: 16px; }
+.coin-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: -4px;
+    flex: 0 0 auto;
+}
+
+.balance-icon { width: 22px; height: 22px; }
+.coin-inline {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    vertical-align: -3px;
+}
 .balance-amount { color: var(--accent); }
 .balance-currency { color: var(--text-dim); font-weight: 500; }
 

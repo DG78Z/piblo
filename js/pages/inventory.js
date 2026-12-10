@@ -40,7 +40,7 @@ function renderInventory() {
     document.querySelectorAll('.inventory-item').forEach(el => {
         const id = parseFloat(el.dataset.id);
         const item = inv.find(i => i.id === id);
-        if (item) el.style.borderTop = `3px solid ${RARITY_COLORS[item.rarity]}`;
+        if (item) el.style.setProperty('--inventory-rarity', RARITY_COLORS[item.rarity]);
     });
 
     document.querySelectorAll('.btn-sell').forEach(btn => {

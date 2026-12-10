@@ -13,7 +13,9 @@
 }
 
 .btn-back {
-    background: var(--bg-card);
+    min-width: 114px;
+    min-height: 44px;
+    background: url('../assets/design/svg/buttons/btn-back-cases-a.svg') center / 100% 100% no-repeat;
     color: var(--text-dim);
     border: 1px solid var(--border);
     padding: 10px 20px;
@@ -79,8 +81,8 @@
 
 .qty-btn:hover { color: var(--text); }
 .qty-btn.active {
-    background: var(--accent);
-    color: #000;
+    background: linear-gradient(180deg, #94da25, #428215);
+    color: #071e02;
 }
 
 .opening-controls {
@@ -89,8 +91,10 @@
 }
 
 .btn-open {
-    background: linear-gradient(135deg, var(--accent), #e6a800);
-    color: #000;
+    min-width: 240px;
+    height: 56px;
+    background: linear-gradient(180deg, #94da25, #428215);
+    color: #071e02;
     border: none;
     padding: 16px 50px;
     font-size: 18px;

@@ -1,5 +1,6 @@
 let skinSelectMode = 'source';
 let targetSkinOptions = [];
+const MAX_UPGRADE_SOURCE_ITEMS = 6;
 
 function openSkinSelectModal() {
     if (isUpgrading) return;
@@ -41,7 +42,7 @@ function renderSkinSelectGrid(filter = '') {
 
     skinSelectCount.textContent = isTargetSelection
         ? `Доступно: ${targetSkinOptions.length}`
-        : `Выбрано: ${upgradeSourceItems.length}`;
+        : `Выбрано: ${upgradeSourceItems.length} / ${MAX_UPGRADE_SOURCE_ITEMS}`;
     if (skins.length === 0) {
         skinSelectGrid.innerHTML = `
             <div style="text-align:center; color:var(--text-dim); padding:40px; grid-column:1/-1;">
@@ -67,11 +68,12 @@ function renderSkinSelectGrid(filter = '') {
         }
         const isSelected = upgradeSourceItems.some(i => i.id === s.id);
         const marketSkin = getMarketSkin(s);
+        const selectionLimitReached = upgradeSourceItems.length >= MAX_UPGRADE_SOURCE_ITEMS && !isSelected;
         return `
                 <button type="button" class="skin-option ${isSelected ? 'selected' : ''}"
                      aria-pressed="${isSelected}"
                  data-name="${s.name}" data-price="${marketSkin.price}" data-rarity="${s.rarity}"
-                     data-id="${s.id}" ${isUpgrading || !isMarketPriceAvailable(marketSkin) ? 'disabled' : ''}>
+                     data-id="${s.id}" ${isUpgrading || selectionLimitReached || !isMarketPriceAvailable(marketSkin) ? 'disabled' : ''}>
                 ${skinImageMarkup(marketSkin, 'skin-art')}
                 <div class="skin-option-name">${getDisplaySkinName(s.name)}</div>
                 ${marketPriceMarkup(marketSkin, 'skin-option-price')}
@@ -105,6 +107,7 @@ function selectSkin(opt) {
     if (existing) {
         upgradeSourceItems = upgradeSourceItems.filter(i => i.id !== id);
     } else {
+        if (upgradeSourceItems.length >= MAX_UPGRADE_SOURCE_ITEMS) return;
         upgradeSourceItems.push(item);
     }
 
@@ -202,12 +205,12 @@ btnUpgrade.addEventListener('click', () => {
             });
             upgradeResult.style.display = 'block';
             upgradeResult.className = 'upgrade-result win';
-            upgradeResult.innerHTML = `🎉 УСПЕХ! Получен: <strong>${getDisplaySkinName(upgradeTarget.name)}</strong> (${upgradeTarget.price} ₽)`;
+            upgradeResult.innerHTML = `<img class="upgrade-result-art" src="assets/design/svg/art/win.svg" alt="WIN"><span>Получен: <strong>${getDisplaySkinName(upgradeTarget.name)}</strong> (${upgradeTarget.price} ₽)</span>`;
             upgradeSourceItems = [];
         } else {
             upgradeResult.style.display = 'block';
             upgradeResult.className = 'upgrade-result lose';
-            upgradeResult.innerHTML = ` НЕУДАЧА! Выпало ${roll.toFixed(2)}% при шансе ${upgradeChance.toFixed(2)}%. Скины сгорели.`;
+            upgradeResult.innerHTML = `<img class="upgrade-result-art" src="assets/design/svg/art/loss.svg" alt="LOSS"><span>Выпало ${roll.toFixed(2)}% при шансе ${upgradeChance.toFixed(2)}%. Скины сгорели.</span>`;
             upgradeSourceItems = [];
         }
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="ring" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 360">
+  <defs>
+    <linearGradient id="_Безымянный_градиент_228" data-name="Безымянный градиент 228" x1="180" y1="27.5" x2="180" y2="332.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#94da25"/>
+      <stop offset=".12" stop-color="#94da25"/>
+      <stop offset=".41" stop-color="#f7c948"/>
+      <stop offset=".6" stop-color="#e0a235"/>
+      <stop offset=".89" stop-color="#e13e31"/>
+      <stop offset="1" stop-color="#9b2b22"/>
+    </linearGradient>
+  </defs>
+  <g id="ring-liquid">
+    <circle cx="180" cy="180" r="152.5" fill="url(#_Безымянный_градиент_228)"/>
+  </g>
+</svg>

@@ -27,7 +27,7 @@
             </nav>
             <div class="header-right">
     <div class="balance-box" id="balance-box" style="display:none;">
-        <span class="balance-icon">💰</span>
+        <img class="balance-icon coin-icon" src="assets/icons/Pablo_Coin_site_icon.svg" alt="">
         <span class="balance-amount" id="balance">0.00</span>
         <span class="balance-currency">₽</span>
     </div>
@@ -165,19 +165,14 @@
                 </div>
                 <div class="upgrade-center">
                     <div class="chance-circle">
-                        <svg class="chance-svg" viewBox="0 0 200 200">
-                            <defs>
-                                <linearGradient id="chanceGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" style="stop-color:#f7c948"/>
-                                    <stop offset="100%" style="stop-color:#ff4757"/>
-                                </linearGradient>
-                            </defs>
-                            <circle class="chance-bg" cx="100" cy="100" r="85"/>
-                            <circle class="chance-fill-lose" cx="100" cy="100" r="85" id="chance-fill-lose"/>
-                            <circle class="chance-fill-win" cx="100" cy="100" r="85" id="chance-fill-win"/>
-                        </svg>
-                        <div class="chance-pointer" id="chance-pointer"></div>
-                        <div class="chance-center-dot"></div>
+                        <img class="ring-layer ring-base" src="assets/design/svg/ring/ring-base.svg" alt="">
+                        <div class="ring-liquid-mask" id="ring-liquid-mask">
+                            <img class="ring-layer ring-liquid" src="assets/design/svg/ring/ring-liquid.svg" alt="">
+                        </div>
+                        <img class="ring-layer ring-ticks" src="assets/design/svg/ring/ring-ticks.svg" alt="">
+                        <img class="ring-layer ring-labels" src="assets/design/svg/ring/ring-labels.svg" alt="">
+                        <img class="ring-layer ring-center" src="assets/design/svg/ring/ring-center.svg" alt="">
+                        <img class="ring-layer ring-hand" id="chance-pointer" src="assets/design/svg/ring/ring-hand.svg" alt="">
                         <div class="chance-inner">
                             <div class="chance-value" id="chance-value">0.00%</div>
                             <div class="chance-label">шанс успеха</div>
@@ -227,10 +222,10 @@
         <section class="page-contracts" id="page-contracts" style="display:none;">
             <div class="contracts-header">
                 <h2>Контракты</h2>
-                <p>Объедини от 3 до 10 предметов или добавь баланс, чтобы повысить ценность награды.</p>
+                <p>Объедини от 3 до 8 предметов или добавь баланс, чтобы повысить ценность награды.</p>
             </div>
             <div class="contracts-summary">
-                <span>Выбрано: <strong id="contract-count">0 / 10</strong></span>
+                <span>Выбрано: <strong id="contract-count">0 / 8</strong></span>
                 <span>Сумма предметов: <strong id="contract-total">0 ₽</strong></span>
                 <span>С учётом баланса: <strong id="contract-effective-total">0 ₽</strong></span>
                 <span>Награда: <strong id="contract-range">—</strong></span>
@@ -278,6 +273,18 @@
             <div class="contract-result" id="contract-result" aria-live="polite"></div>
         </section>
     </main>
+
+    <div class="pablo-mascot" id="pablo-mascot" aria-hidden="true">
+        <div class="pablo-breath">
+            <img class="pablo-layer pablo-legs" src="assets/design/pablo/pablo_0006_legs.png" alt="">
+            <img class="pablo-layer pablo-torso" src="assets/design/pablo/pablo_0004_torso.png" alt="">
+            <img class="pablo-layer pablo-head" src="assets/design/pablo/pablo_0005_head.png" alt="">
+            <img class="pablo-layer pablo-arm-left" src="assets/design/pablo/pablo_0002_arm-left.png" alt="">
+            <img class="pablo-layer pablo-arm-right" src="assets/design/pablo/pablo_0003_arm-right.png" alt="">
+            <img class="pablo-layer pablo-pupil-left" id="pablo-pupil-left" src="assets/design/pablo/pablo_0001_pupil-left.png" alt="">
+            <img class="pablo-layer pablo-pupil-right" id="pablo-pupil-right" src="assets/design/pablo/pablo_0000_pupil-right.png" alt="">
+        </div>
+    </div>
 
     <footer class="footer">
         <div class="footer-inner">
@@ -361,7 +368,7 @@
     <script src="js/data/additional-skins.js"></script>
     <script src="js/utils/format.js"></script>
     <script src="js/storage/auth.js"></script>
-    <script src="js/storage/balance.js"></script>   
+    <script src="js/storage/balance.js"></script>
     <script src="js/storage/inventory.js"></script>
     <script src="js/storage/stats.js"></script>
     <script src="js/system/chance.js"></script>
@@ -378,6 +385,7 @@
     <script src="js/pages/inventory.js"></script>
     <script src="js/pages/upgrade.js"></script>
     <script src="js/pages/contracts.js"></script>
+    <script src="js/components/pablo.js"></script>
     <script src="js/yandex/boot.js"></script>
     <script src="js/script.js"></script>
 </body>

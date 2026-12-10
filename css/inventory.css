@@ -58,8 +58,10 @@
 }
 
 .btn-sell-all {
-    background: linear-gradient(135deg, var(--red), #e63946);
-    color: #fff;
+    min-width: 160px;
+    min-height: 44px;
+    background: linear-gradient(180deg, #9b2b22, #5e0f09);
+    color: #f5f5e1;
     border: none;
     padding: 12px 28px;
     font-size: 14px;
@@ -70,7 +72,10 @@
     font-family: inherit;
 }
 
-.btn-sell-all:hover { transform: translateY(-1px); }
+.btn-sell-all:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.45);
+}
 
 .inventory-sort {
     display: flex;
@@ -94,14 +99,17 @@
 
 .inventory-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, 182px);
+    justify-content: start;
     gap: 16px;
 }
 
 .inventory-item {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    width: 182px;
+    min-height: 118px;
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
     padding: 16px;
     text-align: center;
     position: relative;
@@ -109,6 +117,16 @@
     transition: all 0.2s;
     display: flex;
     flex-direction: column;
+}
+
+.inventory-item::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--inventory-rarity, var(--border));
 }
 
 .inventory-item::before {
@@ -120,8 +138,9 @@
 
 .inventory-item:hover {
     transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 8px 25px rgba(247,201,72,0.1);
+    border-width: 2px;
+    border-color: var(--inventory-rarity, var(--accent));
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--inventory-rarity, var(--accent)) 35%, transparent);
 }
 
 .inv-item-rarity {

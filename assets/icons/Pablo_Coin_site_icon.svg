@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Pablo Coin</title>
+<desc id="desc">Gold coin with six short spikes and a bold P in the center.</desc>
+<g fill="#D9A52E" stroke="#875817" stroke-width="9" stroke-linejoin="round">
+  <path d="M256 43 L278 91 L234 91 Z"/>
+  <path d="M421 139 L374 162 L393 117 Z"/>
+  <path d="M421 373 L374 350 L393 395 Z"/>
+  <path d="M256 469 L234 421 L278 421 Z"/>
+  <path d="M91 373 L138 350 L119 395 Z"/>
+  <path d="M91 139 L138 162 L119 117 Z"/>
+</g>
+<circle cx="256" cy="256" r="181" fill="#D9A52E" stroke="#875817" stroke-width="12"/>
+<circle cx="256" cy="256" r="151" fill="#E7B94E" stroke="#875817" stroke-width="10"/>
+<path d="M190 155 H277 C335 155 365 185 365 235 C365 284 333 313 278 313 H244 V369 H190 Z
+         M244 204 V264 H275 C299 264 311 254 311 235 C311 216 299 204 275 204 Z"
+      fill="#D9A52E" fill-rule="evenodd" stroke="#875817" stroke-width="11" stroke-linejoin="round"/>
+</svg>

@@ -164,6 +164,7 @@ function skinImageMarkup(item, className = 'skin-art') {
 }
 
 function marketPriceMarkup(item, className = 'skin-market-price') {
+    const coin = '<img class="coin-icon coin-inline" src="assets/icons/Pablo_Coin_site_icon.svg" alt="" aria-hidden="true">';
     if (item?.marketPriceSource === 'catalog' && Number.isFinite(item.price) && item.price > 0) {
         const price = `${formatMoney(item.price)} ₽`;
         return `<span class="${className} market-price-estimate" title="Внутриигровая оценка по каталогу; это не рыночная котировка">${price}<small>игровая цена</small></span>`;
@@ -187,7 +188,7 @@ function marketPriceMarkup(item, className = 'skin-market-price') {
         ? `Котировка обновлена ${new Date(item.marketPriceUpdatedAt).toLocaleString('ru-RU')}`
         : 'Актуальная рыночная котировка';
     const wear = item.marketWear ? `<small>${escapeHtml(item.marketWear)}</small>` : '';
-    const content = `${formatMoney(item.price)} ₽${wear}`;
+    const content = `${coin}<span>${formatMoney(item.price)} ₽</span>${wear}`;
     if (!item.marketUrl) {
         return `<span class="${className}" title="${updatedAt}">${content}</span>`;
     }
